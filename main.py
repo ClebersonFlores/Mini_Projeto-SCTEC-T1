@@ -92,3 +92,7 @@ plt.savefig('grafico_estado_civil.png')
 plt.close()
 
 print("Analises consolidadas e graficos gerados com sucesso!")
+
+print("\n--- SPRINT 6: CARGA DOS DADOS (LOAD) ---")
+df.to_csv("df_limpo.csv", index=False, sep=';', encoding='utf-8')
+print("Base de dados limpa exportada com sucesso em 'df_limpo.csv'. Pipeline encerrado.")
