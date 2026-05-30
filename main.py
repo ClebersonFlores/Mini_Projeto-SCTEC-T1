@@ -44,3 +44,15 @@ df.drop_duplicates(inplace=True)
 df['DATA'] = pd.to_datetime(df['DATA'], format='%d/%m/%Y', errors='coerce')
 
 print("Pipeline de qualidade de dados (Limpeza e Padronizacao) concluido!")
+
+print("\n--- SPRINT 4: PROCESSAMENTO E ESTATÍSTICA DESCRITIVA ---")
+
+# Tipagem correta da variavel discreta de contagem de filhos
+df['CL_FHL'] = pd.to_numeric(df['CL_FHL'], errors='coerce').fillna(0).astype(int)
+
+print("Métricas Estatísticas da Distribuição Familiar (CL_FHL):")
+print(f" - Média Aritmética: {df['CL_FHL'].mean():.2f}")
+print(f" - Mediana (Percentil 50): {df['CL_FHL'].median()}")
+print(f" - Desvio Padrão (Dispersão): {df['CL_FHL'].std():.2f}")
+print(f" - Limite Mínimo Encontrado: {df['CL_FHL'].min()}")
+print(f" - Limite Máximo Encontrado: {df['CL_FHL'].max()}")
