@@ -25,3 +25,22 @@ if colunas_invalidas:
     df.drop(columns=colunas_invalidas, inplace=True)
 
 print(f"Sucesso! {len(df)} registros carregados e estruturados.")
+
+print("\n--- SPRINT 2 & 3: TRATAMENTO DE INCONSISTÊNCIAS E REGRAS DE NEGÓCIO ---")
+
+# Tratando strings de erro do sistema de origem mascaradas como texto
+df.replace("#N/D", np.nan, inplace=True)
+
+# Criterio 4: Tratamento condicional de nulos na dimensao Categoria
+df['PR_CAT'] = df['PR_CAT'].fillna("Sem Categoria").str.strip()
+
+# Remocao de linhas com dados de identificacao criticos ausentes
+df.dropna(subset=['PR_NOME', 'CL_GENERO'], inplace=True)
+
+# Criterio 5: Eliminacao de duplicatas para garantir a unicidade das transacoes
+df.drop_duplicates(inplace=True)
+
+# Criterio 5: Conversao e padronizacao cronologica da coluna de tempo
+df['DATA'] = pd.to_datetime(df['DATA'], format='%d/%m/%Y', errors='coerce')
+
+print("Pipeline de qualidade de dados (Limpeza e Padronizacao) concluido!")
