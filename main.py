@@ -56,3 +56,39 @@ print(f" - Mediana (Percentil 50): {df['CL_FHL'].median()}")
 print(f" - Desvio Padrão (Dispersão): {df['CL_FHL'].std():.2f}")
 print(f" - Limite Mínimo Encontrado: {df['CL_FHL'].min()}")
 print(f" - Limite Máximo Encontrado: {df['CL_FHL'].max()}")
+
+print("\n--- SPRINT 5: AGRUPAMENTOS DE NEGÓCIO E COMPORTAMENTO VISUAL ---")
+sns.set_style("whitegrid")
+
+# Agrupamento 1: Volumetria Transacional por Categoria de Produto
+agrup_cat = df.groupby('PR_CAT').size().reset_index(name='Quantidade_Compras')
+agrup_cat = agrup_cat.sort_values(by='Quantidade_Compras', ascending=False)
+print("\nRanking de Compras por Categoria:")
+print(agrup_cat)
+
+# Plotagem 1: Grafico de Barras de Categorias
+plt.figure(figsize=(10, 5))
+sns.barplot(data=agrup_cat, x='PR_CAT', y='Quantidade_Compras', palette='Blues_r')
+plt.title('Giro Operacional: Volume de Compras por Categoria de Produto')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig('grafico_categorias.png')
+plt.close()
+
+# Agrupamento 2: Mapeamento Demográfico por Estado Civil (Mapeamento de Codigos de Origem)
+mapa_civil = {'1': 'Casado', '2': 'Divorciado', '3': 'Separado', '4': 'Solteiro', '5': 'Viúvo'}
+df['Estado_Civil_Nome'] = df['CL_EC'].map(mapa_civil).fillna('Não Informado')
+
+agrup_civil = df.groupby('Estado_Civil_Nome').size().reset_index(name='Volume_Compras')
+print("\nVolume de Compras por Perfil de Estado Civil:")
+print(agrup_civil)
+
+# Plotagem 2: Grafico de Barras de Estado Civil
+plt.figure(figsize=(8, 4))
+sns.barplot(data=agrup_civil, x='Estado_Civil_Nome', y='Volume_Compras', palette='Set2')
+plt.title('Comportamento de Compra Segmentado por Estado Civil')
+plt.tight_layout()
+plt.savefig('grafico_estado_civil.png')
+plt.close()
+
+print("Analises consolidadas e graficos gerados com sucesso!")
